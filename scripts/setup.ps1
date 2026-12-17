@@ -12,14 +12,14 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 $python = $null
-foreach ($candidate in @("py -3.12", "py -3.13", "py -3.11", "python")) {
+foreach ($candidate in @("py -3.12", "py -3.11", "python")) {
     $parts = $candidate.Split(" ")
     try {
         $version = & $parts[0] $parts[1..($parts.Length - 1)] --version 2>$null
-        if ($version -match "Python 3\.(11|12|13)\.") { $python = $parts; break }
+        if ($version -match "Python 3\.(11|12)\.") { $python = $parts; break }
     } catch { }
 }
-if (-not $python) { throw "Python 3.11, 3.12, or 3.13 was not found. Install it from https://www.python.org/downloads/." }
+if (-not $python) { throw "Python 3.11, 3.12 was not found. Install it from https://www.python.org/downloads/." }
 
 if (-not (Test-Path ".venv")) {
     Write-Host "Creating virtual environment in .venv ..."
