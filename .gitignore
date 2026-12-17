@@ -1,0 +1,39 @@
+# Environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+*.egg-info/
+catboost_info/
+
+# Secrets and OS files
+.env
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+
+# Datasets: do not publish without checking the dataset license
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+!tests/**/*.csv
+
+# Generated outputs (models can be large; see README for Git LFS / external storage)
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/figures/*
+!artifacts/figures/.gitkeep
+artifacts/metrics/*
+!artifacts/metrics/.gitkeep
+artifacts/reports/*
+!artifacts/reports/.gitkeep
+*.joblib
+*.pkl

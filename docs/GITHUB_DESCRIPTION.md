@@ -1,0 +1,1 @@
+ChurnGuard AI is a machine learning project for telecom customer churn prediction. It compares baseline and ensemble classifiers, tunes XGBoost, selects a decision threshold on validation data, evaluates on a held-out test set, and explains predictions with SHAP. The repository emphasizes reproducibility, leakage prevention, and honest reporting of measured results.

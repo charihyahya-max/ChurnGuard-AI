@@ -1,0 +1,117 @@
+# ChurnGuard AI 2.0 - central configuration.
+# Run modes ("fast", "full") are deep-merged on top of the base values below.
+project:
+  name: ChurnGuard AI
+  version: "2.0.0"
+  random_state: 42
+
+paths:
+  raw_data: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+
+data:
+  target: Churn
+  positive_label: "Yes"
+  negative_label: "No"
+  id_columns: [customerID]
+  expected_rows: 7043
+  expected_rows_tolerance: 0.05
+  numeric_columns: [tenure, MonthlyCharges, TotalCharges]
+  required_columns:
+    - gender
+    - SeniorCitizen
+    - Partner
+    - Dependents
+    - tenure
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+    - MonthlyCharges
+    - TotalCharges
+
+split:            # stratified; test set is untouched until final evaluation
+  train_size: 0.60
+  valid_size: 0.20
+  test_size: 0.20
+
+cv:
+  n_splits: 5     # used for benchmarking, feature-set and imbalance comparisons
+
+feature_engineering:
+  mode: auto                  # auto = decide by CV on training data | on | off
+  reference_models: [LogisticRegression, LightGBM]
+  min_improvement: 0.0        # required mean gain in CV average precision
+
+models:
+  - Dummy
+  - LogisticRegression
+  - DecisionTree
+  - RandomForest
+  - ExtraTrees
+  - HistGradientBoosting
+  - XGBoost
+  - LightGBM
+  - CatBoost
+
+imbalance:
+  strategies: [none, class_weight, undersample, smote]
+  tolerance: 0.002            # prefer the simpler strategy inside this AP margin
+
+optimization:
+  metric: average_precision
+  top_k: 2                    # number of benchmark leaders that get tuned
+  n_trials: 10
+  cv_splits: 3
+  early_stopping_rounds: 30
+  early_stopping_fraction: 0.15
+  timeout_seconds: null
+
+threshold:
+  grid_min: 0.05
+  grid_max: 0.95
+  grid_step: 0.01
+  strategy: f1                # f1 | business | default (0.50)
+  cost_false_negative: 5.0    # relative cost of missing a churner (assumption, edit me)
+  cost_false_positive: 1.0    # relative cost of a wasted retention offer (assumption)
+  medium_fraction_of_threshold: 0.60   # risk bands: High >= thr, Medium >= 0.6*thr
+
+calibration:
+  n_bins: 10
+  ece_warning_level: 0.05
+
+explainability:
+  enabled: true
+  sample_size: 300
+  background_size: 100
+  top_n: 15
+
+learning_curve:
+  enabled: true
+  cv_splits: 3
+  train_sizes: [0.2, 0.4, 0.6, 0.8, 1.0]
+
+runtime:
+  n_jobs: 1
+  n_estimators: 200
+
+modes:
+  fast:                        # laptop-friendly (16 GB RAM, few cores)
+    runtime: {n_estimators: 200}
+    optimization: {top_k: 2, n_trials: 10, cv_splits: 3}
+    explainability: {sample_size: 300}
+    learning_curve: {enabled: true, cv_splits: 3, train_sizes: [0.25, 0.5, 0.75, 1.0]}
+  full:
+    runtime: {n_estimators: 500}
+    optimization: {top_k: 4, n_trials: 50, cv_splits: 5}
+    explainability: {sample_size: 1000}
+    learning_curve: {enabled: true, cv_splits: 5, train_sizes: [0.2, 0.4, 0.6, 0.8, 1.0]}

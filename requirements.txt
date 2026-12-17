@@ -1,0 +1,16 @@
+# Exact versions used for the verified run (Python 3.12). Python 3.11 is also supported.
+# Windows 11 + PowerShell: all packages ship binary wheels, no compiler is required.
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+optuna==5.0.0
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.6.0
+PyYAML==6.0.3
