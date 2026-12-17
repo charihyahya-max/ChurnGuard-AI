@@ -1,9 +1,9 @@
-# ChurnGuard AI 2.0
+﻿# ChurnGuard AI 2.0
 
 ### Explainable Customer Churn Prediction with Machine Learning
 
 [![CI](https://github.com/charihyahya-max/ChurnGuard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/charihyahya-max/ChurnGuard-AI/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Tests](https://img.shields.io/badge/Tests-75%20Passing-success)
 ![Machine Learning](https://img.shields.io/badge/Domain-Machine%20Learning-orange)
@@ -149,9 +149,9 @@ See [`data/README.md`](data/README.md) for dataset information and validation de
 
 ## Installation
 
-**Requirements:** Python 3.11 or 3.12.
+**Requirements:** Python 3.11, 3.12 or 3.13.
 
-### Windows — PowerShell
+### Windows â€” PowerShell
 
 ```powershell
 git clone https://github.com/charihyahya-max/ChurnGuard-AI.git
@@ -262,23 +262,23 @@ The tests cover data validation, preprocessing, feature engineering, model train
 ```text
 ChurnGuard-AI/
 |
-├── .github/workflows/    # Continuous integration
-├── data/                 # Dataset instructions
-├── docs/                 # Methodology, reports, images
-├── notebooks/            # Exploratory analysis
-├── scripts/              # Automation scripts
-├── src/                  # ML pipeline implementation
-├── tests/                # Automated tests
-├── artifacts/            # Generated outputs (git-ignored)
+â”œâ”€â”€ .github/workflows/    # Continuous integration
+â”œâ”€â”€ data/                 # Dataset instructions
+â”œâ”€â”€ docs/                 # Methodology, reports, images
+â”œâ”€â”€ notebooks/            # Exploratory analysis
+â”œâ”€â”€ scripts/              # Automation scripts
+â”œâ”€â”€ src/                  # ML pipeline implementation
+â”œâ”€â”€ tests/                # Automated tests
+â”œâ”€â”€ artifacts/            # Generated outputs (git-ignored)
 |
-├── config.yaml
-├── pyproject.toml
-├── requirements.txt
-├── requirements-dev.txt
-├── MODEL_CARD.md
-├── CONTRIBUTING.md
-├── Makefile
-└── README.md
+â”œâ”€â”€ config.yaml
+â”œâ”€â”€ pyproject.toml
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ requirements-dev.txt
+â”œâ”€â”€ MODEL_CARD.md
+â”œâ”€â”€ CONTRIBUTING.md
+â”œâ”€â”€ Makefile
+â””â”€â”€ README.md
 ```
 
 ## Limitations

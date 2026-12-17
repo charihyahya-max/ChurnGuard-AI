@@ -1,4 +1,4 @@
-# Exact versions used for the verified run (Python 3.12). Python 3.11 is also supported.
+﻿# Exact versions used for the verified run (Python 3.12). Python 3.11 and 3.13 are also supported.
 # Windows 11 + PowerShell: all packages ship binary wheels, no compiler is required.
 numpy==2.5.4
 pandas==3.0.6

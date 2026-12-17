@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Create a virtual environment and install ChurnGuard AI dependencies (Windows PowerShell).
 .EXAMPLE
@@ -12,18 +12,18 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 $python = $null
-foreach ($candidate in @("py -3.12", "py -3.11", "python")) {
+foreach ($candidate in @("py -3.13", "py -3.12", "py -3.11", "python")) {
     $parts = $candidate.Split(" ")
     try {
-        $version = & $parts[0] $parts[1..($parts.Length - 1)] --version 2>$null
-        if ($version -match "Python 3\.(11|12)\.") { $python = $parts; break }
+        $version = if ($parts.Length -gt 1) { & $parts[0] $parts[1] --version 2>$null } else { & $parts[0] --version 2>$null }
+        if ($version -match "Python 3\.(11|12|13)\.") { $python = $parts; break }
     } catch { }
 }
-if (-not $python) { throw "Python 3.11, 3.12 was not found. Install it from https://www.python.org/downloads/." }
+if (-not $python) { throw "Python 3.11, 3.12 or 3.13 was not found. Install it from https://www.python.org/downloads/." }
 
 if (-not (Test-Path ".venv")) {
     Write-Host "Creating virtual environment in .venv ..."
-    & $python[0] $python[1..($python.Length - 1)] -m venv .venv
+    if ($python.Length -gt 1) { & $python[0] $python[1] -m venv .venv } else { & $python[0] -m venv .venv }
 }
 $venvPython = ".\.venv\Scripts\python.exe"
 & $venvPython -m pip install --upgrade pip
