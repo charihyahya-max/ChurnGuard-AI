@@ -259,6 +259,7 @@ The tests cover data validation, preprocessing, feature engineering, model train
 
 ## Project Structure
 
+```text
 ChurnGuard-AI/
 ├── .github/workflows/    # Continuous integration
 ├── data/                 # Dataset instructions
@@ -276,7 +277,7 @@ ChurnGuard-AI/
 ├── CONTRIBUTING.md
 ├── Makefile
 └── README.md
-
+```
 ## Limitations
 
 This project is an experimental machine learning system, not a production-ready churn platform.
