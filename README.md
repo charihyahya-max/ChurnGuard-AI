@@ -151,7 +151,7 @@ See [`data/README.md`](data/README.md) for dataset information and validation de
 
 **Requirements:** Python 3.11, 3.12 or 3.13.
 
-### Windows â€” PowerShell
+### Windows - PowerShell
 
 ```powershell
 git clone https://github.com/charihyahya-max/ChurnGuard-AI.git
@@ -259,27 +259,23 @@ The tests cover data validation, preprocessing, feature engineering, model train
 
 ## Project Structure
 
-```text
 ChurnGuard-AI/
-|
-â”œâ”€â”€ .github/workflows/    # Continuous integration
-â”œâ”€â”€ data/                 # Dataset instructions
-â”œâ”€â”€ docs/                 # Methodology, reports, images
-â”œâ”€â”€ notebooks/            # Exploratory analysis
-â”œâ”€â”€ scripts/              # Automation scripts
-â”œâ”€â”€ src/                  # ML pipeline implementation
-â”œâ”€â”€ tests/                # Automated tests
-â”œâ”€â”€ artifacts/            # Generated outputs (git-ignored)
-|
-â”œâ”€â”€ config.yaml
-â”œâ”€â”€ pyproject.toml
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ requirements-dev.txt
-â”œâ”€â”€ MODEL_CARD.md
-â”œâ”€â”€ CONTRIBUTING.md
-â”œâ”€â”€ Makefile
-â””â”€â”€ README.md
-```
+├── .github/workflows/    # Continuous integration
+├── data/                 # Dataset instructions
+├── docs/                 # Methodology, reports, images
+├── notebooks/            # Exploratory analysis
+├── scripts/              # Automation scripts
+├── src/                  # ML pipeline implementation
+├── tests/                # Automated tests
+├── artifacts/            # Generated outputs (git-ignored)
+├── config.yaml
+├── pyproject.toml
+├── requirements.txt
+├── requirements-dev.txt
+├── MODEL_CARD.md
+├── CONTRIBUTING.md
+├── Makefile
+└── README.md
 
 ## Limitations
 
